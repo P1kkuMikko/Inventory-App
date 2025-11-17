@@ -1,31 +1,26 @@
+using BaseConsoleApp.Models;
 using System;
 
-public class StockManager
+namespace BaseConsoleApp.Services
 {
-    // Increase stock
-    public void Increase(Product product, int amount)
+    // Static utility for adjusting stock values with validation.
+    public static class StockManager
     {
-        if (product == null)
-            throw new ArgumentNullException(nameof(product), "Product cannot be null.");
+        // Increases stock; validates product and positive amount.
+        public static void Increase(Product product, int amount)
+        {
+            ArgumentNullException.ThrowIfNull(product);
+            if (amount <= 0) throw new ArgumentException("Amount must be > 0.", nameof(amount));
+            product.Stock += amount;
+        }
 
-        if (amount <= 0)
-            throw new ArgumentException("Amount to add must be greater than 0.");
-
-        product.Stock += amount;
-    }
-
-    // Decrease stock
-    public void Decrease(Product product, int amount)
-    {
-        if (product == null)
-            throw new ArgumentNullException(nameof(product), "Product cannot be null.");
-
-        if (amount <= 0)
-            throw new ArgumentException("Amount to remove must be greater than 0.");
-
-        if (product.Stock < amount)
-            throw new InvalidOperationException("Cannot remove more stock than available.");
-
-        product.Stock -= amount;
+        // Decreases stock; ensures product not null, amount positive, and sufficient stock.
+        public static void Decrease(Product product, int amount)
+        {
+            ArgumentNullException.ThrowIfNull(product);
+            if (amount <= 0) throw new ArgumentException("Amount must be > 0.", nameof(amount));
+            if (product.Stock < amount) throw new InvalidOperationException("Not enough stock.");
+            product.Stock -= amount;
+        }
     }
 }

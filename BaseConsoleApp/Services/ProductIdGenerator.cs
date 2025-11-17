@@ -1,23 +1,33 @@
-public class ProductIdGenerator
+namespace BaseConsoleApp.Services
 {
-    private int counter = 0;
-
-    public ProductIdGenerator() { }
-
-    public ProductIdGenerator(int start)
+    // Utility class generating sequential product IDs with a fixed prefix.
+    public class ProductIdGenerator
     {
-        counter = start;
-    }
+        // Internal numeric counter (incremented per generated ID).
+        private int counter = 0;
 
-    public string NextId()
-    {
-        counter++;
-        return $"P{counter:00000}";
-    }
+        // Default constructor starts at zero.
+        public ProductIdGenerator() { }
 
-    public void SetCounter(int value)
-    {
-        if (value > counter)
-            counter = value;
+        // Allows custom starting value (e.g., when restoring persisted state).
+        public ProductIdGenerator(int start)
+        {
+            counter = start;
+        }
+
+        // Produces next ID in format P00001, P00002, ...
+        public string NextId()
+        {
+            counter++;
+            return $"P{counter:00000}";
+        }
+
+        // Updates counter only if provided value advances sequence (idempotent).
+        public void SetCounter(int value)
+        {
+            if (value > counter)
+                counter = value;
+        }
     }
 }
+    
