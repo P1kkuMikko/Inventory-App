@@ -1,16 +1,23 @@
 public class ProductIdGenerator
 {
-    private int _counter;
+    private int counter = 0;
 
-    public ProductIdGenerator(int start = 1)
+    public ProductIdGenerator() { }
+
+    public ProductIdGenerator(int start)
     {
-        _counter = start;
+        counter = start;
     }
 
     public string NextId()
     {
-        string id = $"P{_counter:D5}";
-        _counter++;
-        return id;
+        counter++;
+        return $"P{counter:00000}";
+    }
+
+    public void SetCounter(int value)
+    {
+        if (value > counter)
+            counter = value;
     }
 }

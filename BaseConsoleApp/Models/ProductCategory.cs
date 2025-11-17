@@ -1,14 +1,14 @@
 public enum ProductCategory
 {
-    Food,
-    Drink,
-    Electronics,
-    Clothing,
-    Other
+    Ruoka,
+    Juoma,
+    Elektroniikka,
+    Vaatteet,
+    Muut
 }
 
 public enum SearchType
 {
-    ID,
+    Id,
     Name
 }

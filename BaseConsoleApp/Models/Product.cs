@@ -1,10 +1,12 @@
+using System;
+
 public class Product
 {
     public string Id { get; private set; }
     public string Name { get; private set; }
     public ProductCategory Category { get; private set; }
     public decimal Price { get; private set; }
-    public int Stock { get; private set; }
+    public int Stock { get; internal set; }
 
     public Product(string id, string name, ProductCategory category, decimal price, int stock)
     {
@@ -14,11 +16,11 @@ public class Product
         if (string.IsNullOrWhiteSpace(name))
             throw new ArgumentException("Name is required.");
 
-        if (price < 0)
-            throw new ArgumentException("Price must be >= 0.");
+        if (price <= 0)
+            throw new ArgumentException("Price must be greater than 0 €.");
 
         if (stock < 0)
-            throw new ArgumentException("Stock must be >= 0.");
+            throw new ArgumentException("Stock cannot be less than 0.");
 
         Id = id;
         Name = name;
@@ -27,30 +29,10 @@ public class Product
         Stock = stock;
     }
 
-    public void AddStock(int amount)
-    {
-        if (amount <= 0)
-            throw new ArgumentException("Amount must be greater than 0.");
-
-        Stock += amount;
-    }
-
-    public void RemoveStock(int amount)
-    {
-        if (amount <= 0)
-            throw new ArgumentException("Amount must be greater than 0.");
-
-        if (amount > Stock)
-            throw new InvalidOperationException("Not enough stock.");
-
-        Stock -= amount;
-    }
-
     public void UpdateName(string newName)
     {
         if (string.IsNullOrWhiteSpace(newName))
             throw new ArgumentException("Name is required.");
-
         Name = newName;
     }
 
@@ -61,8 +43,13 @@ public class Product
 
     public void UpdatePrice(decimal newPrice)
     {
-        if (newPrice < 0)
-            throw new ArgumentException("Price must be >= 0.");
-
+        if (newPrice <= 0)
+            throw new ArgumentException("Price must be greater than 0 €.");
         Price = newPrice;
     }
+
+    public override string ToString()
+    {
+        return $"[{Id}] {Name} | {Category} | Price: {Price:C} | Stock: {Stock}";
+    }
+}
