@@ -1,0 +1,16 @@
+﻿inventaario suunnittelu
+
+oliot ja luokat: enumit, tuote(yleisluokka), saldo/inventory, joku json hommeli, UI(main?), main
+
+tiedot: hinta, tuoteID, kategoria, saldo, nimi..
+
+ominaisuudet, riippuen luokasta: lisäys, poisto, etsintä, listaus, saldon korjaus( - id xx + id xx, ns keskenään vaihto yhdellä komennolla).
+
+sääntöjä/validointi: ei tyhjiä nimiä, hinnat aina yli 0, saldo aina >= 0, ei virheellisiä päivityksiä, uniikit ID:t, 
+
+kapselointi: inveroty lista private, ei muokattavissa ulkonta, muutokset metodeilla.
+
+suhteet: inventoryssä tuotteita, saldohallinta muokkaa product olioita, json hommeli tallentaa ja lataa inventoryn.
+
+
+
