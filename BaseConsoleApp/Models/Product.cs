@@ -2,21 +2,47 @@ using System;
 
 namespace BaseConsoleApp.Models
 {
-    // Domain entity representing a single product in the inventory.
+    /// <summary>
+    /// Domain entity representing a single product in the inventory.
+    /// </summary>
     public class Product
     {
-        // Immutable unique identifier (generated elsewhere).
+        /// <summary>
+        /// Immutable unique identifier (generated elsewhere).
+        /// </summary>
         public string Id { get; private set; }
-        // Display name of the product.
+
+        /// <summary>
+        /// Display name of the product.
+        /// </summary>
         public string Name { get; private set; }
-        // Classification/category.
+
+        /// <summary>
+        /// Classification/category.
+        /// </summary>
         public ProductCategory Category { get; private set; }
-        // Unit price (must be > 0).
+
+        /// <summary>
+        /// Unit price (must be &gt; 0).
+        /// </summary>
         public decimal Price { get; private set; }
-        // Current stock count (internal set for controlled mutation).
+
+        /// <summary>
+        /// Current stock count (internal set for controlled mutation).
+        /// </summary>
         public int Stock { get; internal set; }
 
-        // Constructs a valid product instance; validates basic invariants.
+        /// <summary>
+        /// Constructs a valid product instance; validates basic invariants.
+        /// </summary>
+        /// <param name="id">Unique ID (non-empty).</param>
+        /// <param name="name">Product name (non-empty).</param>
+        /// <param name="category">Product category.</param>
+        /// <param name="price">Unit price (&gt; 0).</param>
+        /// <param name="stock">Initial stock (&gt;= 0).</param>
+        /// <exception cref="ArgumentException">
+        /// Thrown when any of the provided values violate invariants (e.g., empty fields, non-positive price, negative stock).
+        /// </exception>
         public Product(string id, string name, ProductCategory category, decimal price, int stock)
         {
             if (string.IsNullOrWhiteSpace(id))
@@ -35,7 +61,11 @@ namespace BaseConsoleApp.Models
             Stock = stock;
         }
 
-        // Updates product name with validation.
+        /// <summary>
+        /// Updates product name with validation.
+        /// </summary>
+        /// <param name="newName">New name (non-empty).</param>
+        /// <exception cref="ArgumentException">Thrown when <paramref name="newName"/> is null or whitespace.</exception>
         public void UpdateName(string newName)
         {
             if (string.IsNullOrWhiteSpace(newName))
@@ -43,13 +73,20 @@ namespace BaseConsoleApp.Models
             Name = newName;
         }
 
-        // Updates category (no validation needed for enum).
+        /// <summary>
+        /// Updates category.
+        /// </summary>
+        /// <param name="newCategory">New category.</param>
         public void UpdateCategory(ProductCategory newCategory)
         {
             Category = newCategory;
         }
 
-        // Updates price with validation.
+        /// <summary>
+        /// Updates price with validation.
+        /// </summary>
+        /// <param name="newPrice">New unit price (&gt; 0).</param>
+        /// <exception cref="ArgumentException">Thrown when <paramref name="newPrice"/> is not greater than zero.</exception>
         public void UpdatePrice(decimal newPrice)
         {
             if (newPrice <= 0)
@@ -57,7 +94,10 @@ namespace BaseConsoleApp.Models
             Price = newPrice;
         }
 
-        // Human-readable summary representation.
+        /// <summary>
+        /// Human-readable summary representation.
+        /// </summary>
+        /// <returns>Formatted string with ID, name, category, price, and stock.</returns>
         public override string ToString()
         {
             return $"[{Id}] {Name} | {Category} | Price: {Price:C} | Stock: {Stock}";

@@ -1,10 +1,15 @@
-﻿using BaseConsoleApp.Models;
-using BaseConsoleApp.Services;
+﻿using BaseConsoleApp.Services;
+using BaseConsoleApp.Models;
 using System;
 
-// Entry point console program handling user interaction and delegating to Inventory.
+/// <summary>
+/// Entry point console program handling user interaction and delegating to <see cref="Inventory"/>.
+/// </summary>
 class Program
 {
+    /// <summary>
+    /// Application entry point. Loads inventory, runs the menu loop, then saves inventory.
+    /// </summary>
     static void Main()
     {
         var inventory = new Inventory();
@@ -15,6 +20,10 @@ class Program
         serializer.Save(inventory);
     }
 
+    /// <summary>
+    /// Runs the interactive console menu.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to operate on.</param>
     static void RunMenu(Inventory inventory)
     {
         bool running = true;
@@ -57,6 +66,10 @@ class Program
         }
     }
 
+    /// <summary>
+    /// Captures user input and adds a product to the inventory.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to update.</param>
     static void AddProduct(Inventory inventory)
     {
         string name;
@@ -101,6 +114,10 @@ class Program
         Console.WriteLine(message);
     }
 
+    /// <summary>
+    /// Removes a product by ID, based on user input.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to update.</param>
     static void RemoveProductById(Inventory inventory)
     {
         Console.Write("Enter Product ID: ");
@@ -109,6 +126,10 @@ class Program
         Console.WriteLine(message);
     }
 
+    /// <summary>
+    /// Removes a product by name, based on user input.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to update.</param>
     static void RemoveProductByName(Inventory inventory)
     {
         Console.Write("Enter Product Name: ");
@@ -117,6 +138,11 @@ class Program
         Console.WriteLine(message);
     }
 
+    /// <summary>
+    /// Modifies stock by product ID (add or remove).
+    /// </summary>
+    /// <param name="inventory">The inventory instance to update.</param>
+    /// <param name="add">True to add stock; false to remove stock.</param>
     static void ModifyStockById(Inventory inventory, bool add)
     {
         Console.Write("Enter Product ID: ");
@@ -135,6 +161,11 @@ class Program
         Console.WriteLine(message);
     }
 
+    /// <summary>
+    /// Modifies stock by product name (add or remove).
+    /// </summary>
+    /// <param name="inventory">The inventory instance to update.</param>
+    /// <param name="add">True to add stock; false to remove stock.</param>
     static void ModifyStockByName(Inventory inventory, bool add)
     {
         Console.Write("Enter Product Name: ");
@@ -153,6 +184,10 @@ class Program
         Console.WriteLine(message);
     }
 
+    /// <summary>
+    /// Lists all products in the inventory.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to read.</param>
     static void ListAllProducts(Inventory inventory)
     {
         var list = inventory.ListAllProducts();
@@ -165,6 +200,10 @@ class Program
             Console.WriteLine(p);
     }
 
+    /// <summary>
+    /// Lists products by category based on user input.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to read.</param>
     static void ListByCategory(Inventory inventory)
     {
         int categoryInt;
@@ -188,6 +227,10 @@ class Program
             Console.WriteLine(p);
     }
 
+    /// <summary>
+    /// Lists products with stock at or below a user-provided threshold.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to read.</param>
     static void ListLowStock(Inventory inventory)
     {
         int threshold;
@@ -209,6 +252,10 @@ class Program
             Console.WriteLine(p);
     }
 
+    /// <summary>
+    /// Searches products by ID or name based on user input.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to search.</param>
     static void SearchProducts(Inventory inventory)
     {
         int searchInt;

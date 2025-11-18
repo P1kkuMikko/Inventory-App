@@ -7,24 +7,34 @@ using System.Text.Json.Serialization;
 
 namespace BaseConsoleApp.Services
 {
-    // Persistence helper for saving/loading inventory products to a JSON file.
+    /// <summary>
+    /// Persistence helper for saving/loading inventory products to a JSON file.
+    /// </summary>
     public class InventorySerializer
     {
-        // Resolve project root (three levels up from bin/Debug/net8.0). Works for Debug runs.
+        /// <summary>
+        /// Resolves project root (three levels up from bin/Debug/net8.0). Works for Debug runs.
+        /// </summary>
         private static readonly string ProjectRoot =
             Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", ".."));
 
-        // Place the file in the project root instead of the build output folder.
+        /// <summary>
+        /// Target file path for persisted inventory data (placed in project root).
+        /// </summary>
         private readonly string filePath = Path.Combine(ProjectRoot, "inventory.json");
 
-        // Shared JSON options (pretty printing + enum as strings).
+        /// <summary>
+        /// Shared JSON options (pretty printing + enum as strings).
+        /// </summary>
         private static readonly JsonSerializerOptions JsonOptions = new()
         {
             WriteIndented = true,
             Converters = { new JsonStringEnumConverter() }
         };
 
-        // Ensures the file exists; creates empty JSON array if missing.
+        /// <summary>
+        /// Ensures the JSON file exists; creates an empty array if missing.
+        /// </summary>
         private void EnsureFile()
         {
             if (!File.Exists(filePath))
@@ -33,7 +43,11 @@ namespace BaseConsoleApp.Services
             }
         }
 
-        // Serializes current products collection to disk.
+        /// <summary>
+        /// Serializes the current products collection to disk.
+        /// </summary>
+        /// <param name="inventory">The inventory whose products are persisted.</param>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="inventory"/> is null.</exception>
         public void Save(Inventory inventory)
         {
             ArgumentNullException.ThrowIfNull(inventory);
@@ -42,11 +56,15 @@ namespace BaseConsoleApp.Services
             File.WriteAllText(filePath, json);
         }
 
-        // Loads products from disk file (if exists) and injects them into inventory.
+        /// <summary>
+        /// Loads products from disk file (creating the file if necessary) and injects them into the inventory.
+        /// </summary>
+        /// <param name="inventory">The target inventory that receives loaded products.</param>
+        /// <exception cref="ArgumentNullException">Thrown when <paramref name="inventory"/> is null.</exception>
         public void Load(Inventory inventory)
         {
             ArgumentNullException.ThrowIfNull(inventory);
-            EnsureFile(); // guarantees file exists; may be empty.
+            EnsureFile();
 
             string json = File.ReadAllText(filePath);
             var products = JsonSerializer.Deserialize<List<Product>>(json, JsonOptions);

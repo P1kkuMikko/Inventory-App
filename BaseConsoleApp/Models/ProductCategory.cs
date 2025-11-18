@@ -1,6 +1,8 @@
 namespace BaseConsoleApp.Models
 {
-    // Enum defining product classification categories.
+    /// <summary>
+    /// Enum defining product classification categories.
+    /// </summary>
     public enum ProductCategory
     {
         Food,
@@ -10,7 +12,9 @@ namespace BaseConsoleApp.Models
         Other
     }
 
-    // Enum specifying search mode (by ID or by Name).
+    /// <summary>
+    /// Enum specifying search mode (by ID or by Name).
+    /// </summary>
     public enum SearchType
     {
         Id,
