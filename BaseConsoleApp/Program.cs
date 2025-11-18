@@ -42,6 +42,7 @@ class Program
             Console.WriteLine("9. List Products by Category");
             Console.WriteLine("10. List Low Stock Products");
             Console.WriteLine("11. Search Products by ID or Name");
+            Console.WriteLine("12. Update Product Details (Name/Category/Price)");
             Console.WriteLine("0. Exit");
             Console.Write("Select an option: ");
 
@@ -60,6 +61,7 @@ class Program
                 case "9": ListByCategory(inventory); break;
                 case "10": ListLowStock(inventory); break;
                 case "11": SearchProducts(inventory); break;
+                case "12": UpdateProductDetails(inventory); break;
                 case "0": running = false; break;
                 default: Console.WriteLine("Invalid option. Try again."); break;
             }
@@ -75,11 +77,11 @@ class Program
         string name;
         do
         {
-            Console.Write("Name: ");
-            name = Console.ReadLine() ?? string.Empty;
-            if (string.IsNullOrWhiteSpace(name))
-                Console.WriteLine("Name cannot be empty.");
-        } while (string.IsNullOrWhiteSpace(name));
+            Console.Write("Name (2–100 chars): ");
+            name = (Console.ReadLine() ?? string.Empty).Trim();
+            if (name.Length < 2 || name.Length > 100)
+                Console.WriteLine("Invalid name length.");
+        } while (name.Length < 2 || name.Length > 100);
 
         int categoryInt;
         while (true)
@@ -95,10 +97,10 @@ class Program
         decimal price;
         while (true)
         {
-            Console.Write("Price (> 0): ");
-            if (decimal.TryParse(Console.ReadLine(), out price) && price > 0m)
+            Console.Write("Price (>= 0): ");
+            if (decimal.TryParse(Console.ReadLine(), out price) && price >= 0m)
                 break;
-            Console.WriteLine("Invalid price. Must be a number > 0.");
+            Console.WriteLine("Invalid price. Must be a number >= 0.");
         }
 
         int stock;
@@ -163,8 +165,7 @@ class Program
 
     /// <summary>
     /// Modifies stock by product name (add or remove).
-    /// </summary>
-    /// <param name="inventory">The inventory instance to update.</param>
+    /// /// <param name="inventory">The inventory instance to update.</param>
     /// <param name="add">True to add stock; false to remove stock.</param>
     static void ModifyStockByName(Inventory inventory, bool add)
     {
@@ -273,7 +274,7 @@ class Program
         do
         {
             Console.Write("Enter search term: ");
-            term = Console.ReadLine() ?? string.Empty;
+            term = (Console.ReadLine() ?? string.Empty).Trim();
             if (string.IsNullOrWhiteSpace(term))
                 Console.WriteLine("Search term cannot be empty.");
         } while (string.IsNullOrWhiteSpace(term));
@@ -286,5 +287,97 @@ class Program
         }
         foreach (var p in results)
             Console.WriteLine(p);
+    }
+
+    /// <summary>
+    /// Updates product details (Name, Category, or Price) by ID or Name.
+    /// </summary>
+    /// <param name="inventory">The inventory instance to update.</param>
+    static void UpdateProductDetails(Inventory inventory)
+    {
+        int updateField;
+        while (true)
+        {
+            Console.Write("Update (0:Name,1:Category,2:Price): ");
+            if (int.TryParse(Console.ReadLine(), out updateField) && updateField is >= 0 and <= 2)
+                break;
+            Console.WriteLine("Invalid option. Enter 0, 1, or 2.");
+        }
+
+        int selector;
+        while (true)
+        {
+            Console.Write("Select by (0:ID,1:Name): ");
+            if (int.TryParse(Console.ReadLine(), out selector) && (selector == 0 || selector == 1))
+                break;
+            Console.WriteLine("Invalid option. Enter 0 or 1.");
+        }
+
+        string key;
+        do
+        {
+            Console.Write(selector == 0 ? "Enter Product ID: " : "Enter Product Name: ");
+            key = (Console.ReadLine() ?? string.Empty).Trim();
+            if (string.IsNullOrWhiteSpace(key))
+                Console.WriteLine("Value cannot be empty.");
+        } while (string.IsNullOrWhiteSpace(key));
+
+        (bool Success, string Message) result;
+
+        switch (updateField)
+        {
+            case 0:
+                string newName;
+                do
+                {
+                    Console.Write("New Name (2–100 chars): ");
+                    newName = (Console.ReadLine() ?? string.Empty).Trim();
+                    if (newName.Length < 2 || newName.Length > 100)
+                        Console.WriteLine("Invalid name length.");
+                } while (newName.Length < 2 || newName.Length > 100);
+
+                result = selector == 0
+                    ? inventory.UpdateNameById(key, newName)
+                    : inventory.UpdateNameByName(key, newName);
+                break;
+
+            case 1:
+                int categoryInt;
+                while (true)
+                {
+                    Console.Write("New Category (0:Food,1:Drinks,2:Electronics,3:Clothing,4:Other): ");
+                    if (int.TryParse(Console.ReadLine(), out categoryInt) &&
+                        Enum.IsDefined(typeof(ProductCategory), categoryInt))
+                        break;
+                    Console.WriteLine("Invalid category. Please enter 0–4.");
+                }
+                var newCategory = (ProductCategory)categoryInt;
+
+                result = selector == 0
+                    ? inventory.UpdateCategoryById(key, newCategory)
+                    : inventory.UpdateCategoryByName(key, newCategory);
+                break;
+
+            case 2:
+                decimal newPrice;
+                while (true)
+                {
+                    Console.Write("New Price (>= 0): ");
+                    if (decimal.TryParse(Console.ReadLine(), out newPrice) && newPrice >= 0m)
+                        break;
+                    Console.WriteLine("Invalid price. Must be a number >= 0.");
+                }
+
+                result = selector == 0
+                    ? inventory.UpdatePriceById(key, newPrice)
+                    : inventory.UpdatePriceByName(key, newPrice);
+                break;
+
+            default:
+                Console.WriteLine("Unknown option.");
+                return;
+        }
+
+        Console.WriteLine(result.Message);
     }
 }
